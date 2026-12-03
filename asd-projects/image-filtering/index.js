@@ -20,7 +20,7 @@ function resetAndRender() {
 // all of your apply functions
 function applyAndRender() {
   // Multiple TODOs: Call your apply function(s) here
-
+applyFilterNoBackground(increaseGreenByBlue);
   
 
   // do not change the below line of code
@@ -32,18 +32,64 @@ function applyAndRender() {
 /////////////////////////////////////////////////////////
 
 // TODO 1, 2, 3 & 5: Create the applyFilter function here
-
+function applyFilter(filterFunction){
+for(var row = 0; row < image.length; row++){
+  for(var col = 0; col < image[row].length; col++){
+    var pixel = image[row][col];
+    var pixelArray = rgbStringToArray(pixel);
+    //console.log(pixelArray);
+    //Modify array here!!
+     filterFunction(pixelArray);
+    var updatedPixel = rgbArrayToString(pixelArray);
+   // console.log(updatedPixel);
+    image[row][col] = updatedPixel;
+  }
+}
+}
 
 // TODO 9 Create the applyFilterNoBackground function
-
+function applyFilterNoBackground(filterFunction){
+     var backgroundColor = image[0][0];
+  for(var row = 0; row < image.length; row++){
+  for(var col = 0; col < image[row].length; col++){    
+    var pixel = image[row][col];
+    if(pixel !== backgroundColor){
+    var pixelArray = rgbStringToArray(pixel);
+    //console.log(pixelArray);
+    //Modify array here!!
+     filterFunction(pixelArray);
+    var updatedPixel = rgbArrayToString(pixelArray);
+   // console.log(updatedPixel);
+    image[row][col] = updatedPixel;
+  }
+  }
+}
+}
 
 // TODO 6: Create the keepInBounds function
-
+function keepInBounds(num){
+  if(num < 0){
+    return 0;
+  }else if (num > 255){
+    return 255;
+  }else{
+    return num;
+  }
+}
 
 // TODO 4: Create reddify filter function
-
+function reddify(twizzy){
+  twizzy[RED] = 200;
+}
 
 // TODO 7 & 8: Create more filter functions
+function decreasedBlue(twizzy){
+  twizzy[BLUE] -= 50;
+  twizzy[BLUE] = keepInBounds(twizzy[BLUE]);
+}
 
-
+function increaseGreenByBlue(twizzy){
+  twizzy[GREEN] += twizzy[BLUE]
+  twizzy[GREEN] = keepInBounds(twizzy[BLUE]);
+}
 // CHALLENGE code goes below here
