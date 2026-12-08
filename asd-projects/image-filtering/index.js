@@ -4,6 +4,9 @@ $(document).ready(function () {
   render($("#display"), image);
   $("#apply").on("click", applyAndRender);
   $("#reset").on("click", resetAndRender);
+  $("#reddify").on("click", applyReddify);
+  $("#decBlue").on("click", applyDecBlue);
+
 });
 
 /////////////////////////////////////////////////////////
@@ -21,11 +24,18 @@ function resetAndRender() {
 function applyAndRender() {
   // Multiple TODOs: Call your apply function(s) here
 applyFilterNoBackground(increaseGreenByBlue);
-  
-
-  // do not change the below line of code
-  render($("#display"), image);
+render($("#display"), image);
 }
+function applyReddify() {
+applyFilterNoBackground(reddify);
+render($("#display"), image);
+}
+function applyDecBlue() {
+applyFilterNoBackground(decreaseBlue);
+render($("#display"), image);
+}
+  // do not change the below line of code
+
 
 /////////////////////////////////////////////////////////
 // "apply" and "filter" functions should go below here //
@@ -83,7 +93,7 @@ function reddify(twizzy){
 }
 
 // TODO 7 & 8: Create more filter functions
-function decreasedBlue(twizzy){
+function decreaseBlue(twizzy){
   twizzy[BLUE] -= 50;
   twizzy[BLUE] = keepInBounds(twizzy[BLUE]);
 }
